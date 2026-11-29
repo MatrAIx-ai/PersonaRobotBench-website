@@ -6,7 +6,8 @@
   const PAGE_SIZE = 6;
   const RATES = [1, 2, 4, 8];
   const SKIP_SECONDS = 5;
-  const state = { tasks: [], examples: [], category: "All", query: "", visible: PAGE_SIZE, activeExample: 1, rate: 1 };
+  const state = { tasks: [], examples: [], category: "All", query: "", visible: PAGE_SIZE, rate: 1,
+    astraGroups: [], geminiGroups: [], geminiAvailable: false, rolloutGroups: [], activeGroup: null };
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -82,7 +83,7 @@
       '</span><h2 id="task-dialog-title">' + escape(titleFor(task)) + '</h2><p class="dialog-instruction">“' + escape(task.instruction) +
       '”</p><div class="dialog-personas">' + task.personas.map((persona) => '<div class="dialog-persona"><span class="mono small-label">PERSONA ' + escape(persona.id) +
         '</span><p>' + escape(persona.description) + '</p></div>').join("") +
-      '</div><p class="dialog-note">These are authored, task-local persona cases. The scene image is a reference preview; it does not establish a completed policy rollout.' +
+      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the initial scene from the October 25 catalog.' +
       ([20, 21].includes(task.id) ? " This imported task has documented differences and incomplete validation; consult its package notes." : "") +
       '</p></div>';
     const dialog = $("#task-dialog");
@@ -98,53 +99,134 @@
     document.body.classList.remove("dialog-open");
   }
 
-  function rolloutCase(example, persona, index) {
+  // One gallery, grouped by the policy that produced the recordings. Astra and
+  // scripted examples come from data/examples.json; Gemini 4 replays come from
+  // data/gemini4-rollouts.json. Tiles stay unlabelled; the panel names the model.
+  const RECORDING_KINDS = { model: "model rollout", scripted: "scripted reference" };
+
+  function astraGroup(example) {
+    const model = example.recording.kind === "model";
+    return {
+      key: "astra-" + example.id,
+      kind: "astra",
+      taskId: example.id,
+      title: example.title,
+      shortTitle: example.shortTitle,
+      instruction: example.instruction,
+      tabLabel: example.tabLabel ?? example.shortTitle,
+      thumbnail: (model ? null : safeUrl(example.personas[0]?.videoPoster)) ?? safeUrl(example.poster),
+      poster: example.poster,
+      modelLine: (example.recording.label || "Astra") + " · " + (RECORDING_KINDS[example.recording.kind] || "recorded episode"),
+      recording: example.recording,
+      personas: example.personas.map((persona) => ({
+        id: persona.id,
+        description: persona.description,
+        video: persona.video,
+        poster: persona.videoPoster || example.poster,
+        duration: persona.videoDurationSeconds || 0
+      }))
+    };
+  }
+
+  function geminiGroup(items) {
+    const first = items[0];
+    return {
+      key: "gemini4-" + first.taskId,
+      kind: "gemini4",
+      taskId: first.taskId,
+      title: first.title,
+      shortTitle: first.taskKey,
+      instruction: first.instruction,
+      tabLabel: first.title,
+      thumbnail: safeUrl(first.poster),
+      poster: null,
+      modelLine: first.model + " · " + (first.reasoningEffort || "medium") + " reasoning · recorded replay",
+      recording: null,
+      personas: items.map((item) => ({
+        id: item.persona,
+        description: item.personaDescription,
+        video: item.video,
+        poster: item.poster,
+        duration: item.durationSeconds || 0,
+        outcome: item.outcome,
+        seeds: Array.isArray(item.strictSuccessSeeds) ? item.strictSuccessSeeds : [],
+        captions: Array.isArray(item.captions) ? item.captions : []
+      }))
+    };
+  }
+
+  function groupTabId(group) {
+    return (group.kind === "gemini4" ? "gemini4-tab-" : "example-tab-") + group.taskId;
+  }
+
+  function personaExtras(persona) {
+    const badge = persona.outcome
+      ? '<span class="gemini4-badge ' + (persona.outcome === "SUCCESS" ? "is-success" : "is-failed") + '">' + (persona.outcome === "SUCCESS" ? "SUCCESS" : "FAILED") + "</span>"
+      : "";
+    let body = "";
+    if (persona.seeds) body += '<p class="rollout-seeds mono">Strict successes for this persona: ' + persona.seeds.length + " / 10 seeds</p>";
+    const captions = (persona.captions || []).map((call) =>
+      '<div class="gemini4-caption"><span class="mono small-label">Skill call ' + escape(call.skillCall) + (call.startSeconds != null ? " · " + escape(Number(call.startSeconds).toFixed(1)) + " s" : "") + '</span>' +
+      (call.full_call ? '<pre class="gemini4-call">' + escape(call.full_call) + '</pre>' : "") +
+      (call.full_rationale ? '<p class="gemini4-rationale">' + escape(call.full_rationale) + "</p>" : "") + "</div>").join("");
+    if (captions) body += '<div class="gemini4-captions"><p class="gemini4-captions-title">Full text shortened in the video panel</p>' + captions + "</div>";
+    return { badge, body };
+  }
+
+  function rolloutCase(group, persona) {
     const source = safeUrl(persona.video);
-    const poster = safeUrl(persona.videoPoster) ?? safeUrl(example.poster);
+    const poster = safeUrl(persona.poster) ?? safeUrl(group.poster);
     const extension = source ? new URL(source).pathname.toLowerCase().split(".").pop() : "";
     const mime = ({ mp4: "video/mp4", webm: "video/webm" })[extension];
+    const extras = personaExtras(persona);
     const visual = source
-      ? '<video class="rollout-video" controls playsinline preload="metadata" poster="' + escape(poster ?? "") + '" aria-label="Task ' + example.id + " persona " + escape(persona.id) + ' simulation rollout"><source src="' + escape(source) + '"' + (mime ? ' type="' + mime + '"' : '') + '>Your browser does not support embedded video. <a href="' + escape(source) + '">Download the rollout</a>.</video>'
-      : '<div class="video-placeholder" role="img" aria-label="Video placeholder for Task ' + example.id + " persona " + escape(persona.id) +
-        '"><img src="' + escape(example.poster) + '" alt="" loading="lazy" width="960" height="600"><span class="video-placeholder-label">PERSONA ' + escape(persona.id) +
-        ' / SIMULATION ROLLOUT</span><div class="placeholder-center"><span class="play-outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><strong>Rollout video</strong><p>COMING SOON</p></div><span class="placeholder-corner" aria-hidden="true">PRB / ' + padded(example.id) + " / " + escape(persona.id) + '</span></div>';
-    return '<div class="rollout-case">' + visual + '<div class="rollout-case-caption"><span class="persona-avatar"><span class="visually-hidden">Persona </span>' + escape(persona.id) +
-      '</span><p>' + escape(persona.description) + '</p></div></div>';
+      ? '<video class="rollout-video" controls playsinline preload="metadata" poster="' + escape(poster ?? "") + '" aria-label="Task ' + group.taskId + " persona " + escape(persona.id) + ' recorded episode"><source src="' + escape(source) + '"' + (mime ? ' type="' + mime + '"' : '') + '>Your browser does not support embedded video. <a href="' + escape(source) + '">Download the recording</a>.</video>'
+      : '<div class="video-placeholder" role="img" aria-label="Video placeholder for Task ' + group.taskId + " persona " + escape(persona.id) +
+        '"><img src="' + escape(group.poster ?? "") + '" alt="" loading="lazy" width="960" height="600"><span class="video-placeholder-label">PERSONA ' + escape(persona.id) +
+        ' / RECORDED EPISODE</span><div class="placeholder-center"><span class="play-outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><strong>Rollout video</strong><p>COMING SOON</p></div><span class="placeholder-corner" aria-hidden="true">PRB / ' + padded(group.taskId) + " / " + escape(persona.id) + '</span></div>';
+    return '<div class="rollout-case">' + visual +
+      '<div class="rollout-case-caption"><span class="persona-avatar"><span class="visually-hidden">Persona </span>' + escape(persona.id) + "</span>" +
+      '<div class="rollout-case-text"><p>' + escape(persona.description) + "</p>" + extras.body + "</div>" + extras.badge + "</div></div>";
   }
 
-  function renderRolloutTabs() {
-    const recorded = state.examples.filter((example) => example.recording);
-    if (!recorded.length) return;
-    // A tile per recorded pair: a real frame from persona A's recording (or the
-    // initial scene) and the pair's label. Model recordings carry an on-screen
-    // overlay, so their tiles use the scene.
-    $(".rollout-tabs").innerHTML = recorded.map((example) => {
-      const model = example.recording.kind === "model";
-      const thumbnail = (model ? null : safeUrl(example.personas[0]?.videoPoster)) ?? safeUrl(example.poster);
-      return '<button type="button" role="tab" id="example-tab-' + example.id + '" aria-controls="rollout-panel" aria-selected="false" tabindex="-1" data-example="' +
-        example.id + '">' + (thumbnail ? '<img src="' + escape(thumbnail) + '" alt="" loading="lazy" width="160" height="100">' : "") +
-        '<span>' + escape(example.tabLabel ?? example.shortTitle) + '</span></button>';
-    }).join("");
-    $(".rollout-tabs").classList.add("rollout-tiles");
-    // Wide screens lay the tiles out in full rows of at most ten.
-    const rows = Math.ceil(recorded.length / 10);
-    $(".rollout-tabs").style.setProperty("--tile-columns", String(Math.ceil(recorded.length / rows)));
+  function rolloutTile(group) {
+    return '<button type="button" role="tab" id="' + escape(groupTabId(group)) + '" aria-controls="rollout-panel" aria-selected="false" tabindex="-1" data-group="' + escape(group.key) + '" data-example="' + escape(group.taskId) + '">' +
+      (group.thumbnail ? '<img src="' + escape(group.thumbnail) + '" alt="" loading="lazy" width="160" height="100">' : "") +
+      '<span>' + escape(group.tabLabel) + '</span></button>';
   }
 
-  // One control drives every available persona on a shared simulation clock: a shorter
-  // recording holds its last frame while the longer one finishes.
-  function wireSync(example) {
-    const bar = $("#rollout-sync");
+  function rolloutGroupSection(id, title, groups) {
+    if (!groups.length) return "";
+    // Wide screens lay each group out in full rows of at most ten tiles.
+    const rows = Math.ceil(groups.length / 10);
+    return '<section class="rollout-group" aria-labelledby="rollout-group-' + id + '">' +
+      '<header class="rollout-group-head"><h3 id="rollout-group-' + id + '">' + escape(title) + '</h3></header>' +
+      '<div class="rollout-tabs rollout-tiles" role="tablist" aria-label="' + escape(title) + ' recordings" style="--tile-columns:' +
+      Math.ceil(groups.length / rows) + '">' + groups.map(rolloutTile).join("") + "</div></section>";
+  }
+
+  function renderRolloutGroups() {
+    const astra = state.rolloutGroups.filter((group) => group.kind === "astra");
+    const gemini = state.rolloutGroups.filter((group) => group.kind === "gemini4");
+    const geminiNote = "Gemini 4 replays are unavailable right now. The other recordings remain available.";
+    $("#rollout-groups").innerHTML =
+      rolloutGroupSection("astra", "Astra", astra) +
+      (state.geminiAvailable
+        ? rolloutGroupSection("gemini4", "Gemini 4", gemini)
+        : '<p id="rollout-gemini-status" class="rollout-group-empty">' + escape(geminiNote) + "</p>");
+  }
+
+  // One control drives every available recording on a shared simulation clock: a
+  // shorter clip holds its last frame while the longer one finishes.
+  function wireSyncVideos(videos, bar, durations = []) {
     if (!bar) return;
-    const videos = $$("video", $("#rollout-pair"));
     if (videos.length < 2) {
       bar.hidden = true;
       bar.innerHTML = "";
       return;
     }
-    const recorded = example.personas.filter((persona) => safeUrl(persona.video));
     const duration = (video, index) => Number.isFinite(video.duration) && video.duration > 0
-      ? video.duration : recorded[index].videoDurationSeconds || 0;
+      ? video.duration : (durations[index] || 0);
     const length = () => Math.max(0, ...videos.map(duration));
     const group = videos.length === 2 ? "both" : "all " + videos.length;
     const playLabel = '<span aria-hidden="true">▶</span> Play ' + group + ' together';
@@ -232,29 +314,49 @@
     });
   }
 
-  function selectExample(id, focus = false) {
-    const example = state.examples.find((item) => item.id === id);
-    if (!example) return;
+  function wireSync(group) {
+    wireSyncVideos($$("video", $("#rollout-pair")), $("#rollout-sync"), group.personas.map((persona) => persona.duration || 0));
+  }
+
+  function recordingNoteFor(group) {
+    if (group.kind === "gemini4") {
+      return "Recorded Gemini 4 episode from the final merged evaluation run (medium reasoning, seeds 100–109). SUCCESS or FAILED is the native strict-success outcome of the shown seed; these replays are separate from the leaderboard success rate.";
+    }
+    const recording = group.recording;
+    if (!recording) return "";
+    const playback = recording.playback ?? "complete recorded episodes · 1× simulation playback; inference waits omitted.";
+    let note = playback.charAt(0).toUpperCase() + playback.slice(1);
+    if (recording.recordedTaskId !== group.taskId) {
+      note += " Recorded as Task " + recording.recordedTaskId + "; now Task " + group.taskId + ".";
+    }
+    return note;
+  }
+
+  function selectGroup(key, focus = false) {
+    const group = state.rolloutGroups.find((item) => item.key === key);
+    if (!group) return;
     $$("video", $("#rollout-pair")).forEach((video) => {
       if (!video.paused) video.pause();
     });
-    state.activeExample = id;
-    $$(".rollout-tabs [role=tab]").forEach((tab) => {
-      const selected = Number(tab.dataset.example) === id;
+    state.activeGroup = key;
+    $$("#rollout-groups [role=tab]").forEach((tab) => {
+      const selected = tab.dataset.group === key;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
       if (selected && focus) tab.focus();
     });
-    $("#rollout-panel").setAttribute("aria-labelledby", "example-tab-" + id);
-    $("#rollout-id").textContent = "Task " + padded(id) + " · " + example.shortTitle;
-    $("#rollout-instruction").textContent = "“" + example.instruction + "”";
-    const personas = example.personas;
+    $("#rollout-panel").setAttribute("aria-labelledby", groupTabId(group));
+    $("#rollout-id").textContent = "Task " + padded(group.taskId) + " · " + (group.shortTitle || group.title);
+    $("#rollout-instruction").textContent = "“" + group.instruction + "”";
+    const model = $("#rollout-model");
+    if (model) model.textContent = group.modelLine;
+    const personas = group.personas;
     $("#rollout-pair").dataset.personaCount = String(personas.length);
     $("#rollout-pair").setAttribute("role", "group");
     $("#rollout-pair").setAttribute("aria-label", personas.length + " persona recordings");
-    $("#rollout-pair").innerHTML = personas.map((persona, index) => rolloutCase(example, persona, index)).join("");
+    $("#rollout-pair").innerHTML = personas.map((persona) => rolloutCase(group, persona)).join("");
     const ready = personas.filter((persona) => safeUrl(persona.video)).length;
-    wireSync(example);
+    wireSync(group);
     // Only missing videos need a status; complete recordings speak for themselves.
     $(".video-status").hidden = ready > 0 && ready === personas.length;
     const availability = ready === personas.length && ready > 0
@@ -264,13 +366,9 @@
     const recordingNote = $("#rollout-recording-note");
     if (recordingNote) {
       recordingNote.textContent = "";
-      if (example.recording && ready) {
-        const playback = example.recording.playback ?? "complete recorded episodes · 1× simulation playback; inference waits omitted.";
-        recordingNote.textContent = playback.charAt(0).toUpperCase() + playback.slice(1);
-        if (example.recording.recordedTaskId !== example.id) {
-          recordingNote.textContent += " Recorded as Task " + example.recording.recordedTaskId + "; now Task " + example.id + ".";
-        }
-        const provenance = safeUrl(example.recording.provenance);
+      if (ready) {
+        recordingNote.textContent = recordingNoteFor(group);
+        const provenance = safeUrl(group.recording?.provenance);
         if (provenance) {
           const details = document.createElement("a");
           details.href = provenance;
@@ -325,21 +423,24 @@
     });
     $("#task-dialog").addEventListener("close", () => document.body.classList.remove("dialog-open"));
     $("#task-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
-    $(".rollout-tabs").addEventListener("click", (event) => {
-      const tab = event.target.closest("[data-example]");
-      if (tab) selectExample(Number(tab.dataset.example));
+    $("#rollout-groups").addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-group]");
+      if (tab) selectGroup(tab.dataset.group);
     });
-    $(".rollout-tabs").addEventListener("keydown", (event) => {
-      const tabs = $$(".rollout-tabs [role=tab]");
-      const current = tabs.findIndex((tab) => Number(tab.dataset.example) === state.activeExample);
-      let next = current;
-      if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
-      else if (event.key === "ArrowLeft") next = (current + tabs.length - 1) % tabs.length;
+    $("#rollout-groups").addEventListener("keydown", (event) => {
+      const list = event.target.closest('[role="tablist"]');
+      if (!list) return;
+      const tabs = $$('[role="tab"]', list);
+      const index = tabs.indexOf(event.target.closest('[role="tab"]'));
+      if (index < 0) return;
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
       else if (event.key === "Home") next = 0;
       else if (event.key === "End") next = tabs.length - 1;
       else return;
       event.preventDefault();
-      selectExample(Number(tabs[next].dataset.example), true);
+      selectGroup(tabs[next].dataset.group, true);
     });
     $(".menu-toggle").addEventListener("click", () => setMenu($(".menu-toggle").getAttribute("aria-expanded") !== "true"));
     $$("#mobile-nav a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
@@ -372,24 +473,44 @@
     const description = $("#leaderboard-description");
     if (description) description.textContent = data.description || "Reported policy evaluations, with scoring criteria and coverage shown alongside each result.";
     $("#leaderboard-boards").innerHTML = data.boards.map((board, index) => {
-      const rows = [...board.rows].sort((a, b) => (b.scorePercent ?? -1) - (a.scorePercent ?? -1));
+      // A recall gap is a defect: the board that reports one must sort ascending.
+      const lowerIsBetter = board.lowerIsBetter === true;
+      const direction = lowerIsBetter ? 1 : -1;
+      const rows = [...board.rows].sort((a, b) => {
+        if (a.scorePercent === null) return 1;
+        if (b.scorePercent === null) return -1;
+        return direction * (a.scorePercent - b.scorePercent);
+      });
       const maximum = Math.max(0, ...rows.filter((row) => row.scorePercent !== null).map((row) => row.scorePercent));
       const axisMax = Math.max(10, Math.ceil(maximum / 10) * 10);
       const tickStep = axisMax <= 10 ? 2 : axisMax <= 20 ? 5 : axisMax <= 50 ? 10 : 20;
+      const unit = board.unit || "%";
       const ticks = [];
       for (let tick = 0; tick < axisMax; tick += tickStep) ticks.push(tick);
       ticks.push(axisMax);
       const titleId = "leaderboard-board-" + index;
       const captionId = titleId + "-metric";
-      const tickMarkup = ticks.map((tick) => '<span style="left:' + (tick / axisMax * 100).toFixed(3) + '%">' + tick + '%</span>').join("");
+      const tickMarkup = ticks.map((tick) => '<span style="left:' + (tick / axisMax * 100).toFixed(3) + '%">' + tick + escape(unit) + '</span>').join("");
       const chartRows = rows.map((row) => '<li class="leaderboard-chart-row' + (row.scorePercent === null ? ' is-pending' : '') + '" data-policy="' + escape(row.id) + '"><div class="leaderboard-chart-label"><span class="leaderboard-policy">' + escape(row.policy) +
-        '</span><span class="leaderboard-variant">' + escape(row.variant) + '</span></div>' + (row.scorePercent === null
+        '</span><span class="leaderboard-variant">' + escape(row.variant) + '</span>' +
+        (row.coverage ? '<span class="leaderboard-coverage">' + escape(row.coverage) + '</span>' : '') + '</div>' + (row.scorePercent === null
           ? '<span class="leaderboard-score leaderboard-unreported">Not reported</span>'
-          : '<div class="leaderboard-bar-lane" aria-hidden="true"><span class="leaderboard-bar-fill" style="width:' + (row.scorePercent / axisMax * 100).toFixed(3) + '%"></span></div><span class="leaderboard-score">' + row.scorePercent.toFixed(1) + '<span>%</span></span>') + '</li>').join("");
-      return '<section class="leaderboard-board" aria-labelledby="' + titleId + '"><div class="leaderboard-board-heading"><h3 id="' + titleId + '">' + escape(board.title) +
-        '</h3><p>' + escape(board.description) + '</p></div><figure class="leaderboard-chart" aria-labelledby="' + captionId + '" data-axis-max="' + axisMax + '" style="--grid-step:' + (tickStep / axisMax * 100).toFixed(3) + '%"><figcaption id="' + captionId + '">' + escape(board.metric) +
-        '<span class="visually-hidden">. Scale: 0 to ' + axisMax + ' percent.</span></figcaption><div class="leaderboard-chart-axis" aria-hidden="true"><div class="leaderboard-axis-track">' + tickMarkup + '</div></div><ol class="leaderboard-bars" role="list" aria-label="Policies ranked by ' + escape(board.metric) + '">' + chartRows +
-        '</ol></figure></section>';
+          : '<div class="leaderboard-bar-lane" aria-hidden="true"><span class="leaderboard-bar-fill" style="width:' + (row.scorePercent / axisMax * 100).toFixed(3) + '%"></span></div><span class="leaderboard-score">' + row.scorePercent.toFixed(1) + '<span>' + escape(unit) + '</span></span>') + '</li>').join("");
+      const notes = (Array.isArray(board.notes) ? board.notes : []).filter(Boolean);
+      const rowNotes = rows.filter((row) => row.notes);
+      const notesBlock = (notes.length || rowNotes.length)
+        ? '<div class="leaderboard-notes">' +
+          (notes.length ? '<ul>' + notes.map((note) => '<li>' + escape(note) + '</li>').join('') + '</ul>' : '') +
+          (rowNotes.length ? '<details class="leaderboard-row-notes"><summary>Per-policy protocol notes</summary><dl>' +
+            rowNotes.map((row) => '<dt>' + escape(row.policy) + (row.variant ? ' · ' + escape(row.variant) : '') + '</dt><dd>' + escape(row.notes) + '</dd>').join('') +
+            '</dl></details>' : '') +
+          '</div>'
+        : '';
+      const directionBadge = lowerIsBetter ? '<span class="leaderboard-direction">Lower is better</span>' : '';
+      return '<section class="leaderboard-board" aria-labelledby="' + titleId + '"><div class="leaderboard-board-heading"><div class="leaderboard-board-title"><h3 id="' + titleId + '">' + escape(board.title) +
+        '</h3>' + directionBadge + '</div><p>' + escape(board.description) + '</p></div><figure class="leaderboard-chart" aria-labelledby="' + captionId + '" data-axis-max="' + axisMax + '" style="--grid-step:' + (tickStep / axisMax * 100).toFixed(3) + '%"><figcaption id="' + captionId + '">' + escape(board.metric) +
+        '<span class="visually-hidden">. Scale: 0 to ' + axisMax + (unit === "%" ? " percent" : " " + escape(unit)) + '.</span></figcaption><div class="leaderboard-chart-axis" aria-hidden="true"><div class="leaderboard-axis-track">' + tickMarkup + '</div></div><ol class="leaderboard-bars" role="list" aria-label="Policies ' + (lowerIsBetter ? 'ordered by ' + escape(board.metric) + ', lowest first' : 'ranked by ' + escape(board.metric)) + '">' + chartRows +
+        '</ol></figure>' + notesBlock + '</section>';
     }).join("");
     $("#leaderboard-status").textContent = data.updated ? "Results as of " + data.updated : "";
   }
@@ -407,6 +528,78 @@
     }
   }
 
+  // Gemini 4 replays join the same gallery as their own group.
+  function gemini4GroupsFrom(data) {
+    if (!data || data.schema !== "personarobotbench.website-gemini4-rollouts/1" || !Array.isArray(data.entries)) throw new Error("Unknown gallery data");
+    const groups = new Map();
+    for (const item of data.entries) {
+      if (!groups.has(item.taskId)) groups.set(item.taskId, []);
+      groups.get(item.taskId).push(item);
+    }
+    return [...groups.values()].map(geminiGroup);
+  }
+
+  async function loadGemini4() {
+    try {
+      const response = await fetch("data/gemini4-rollouts.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Gallery unavailable");
+      state.geminiGroups = gemini4GroupsFrom(await response.json());
+      state.geminiAvailable = true;
+      return true;
+    } catch {
+      state.geminiGroups = [];
+      state.geminiAvailable = false;
+      return false;
+    }
+  }
+
+  // Task 1 overview: choose a persona and watch that user's recorded rollout.
+  function wireOverviewPersona() {
+    const group = $("#overview-persona-switch");
+    const player = $("#overview-player");
+    const video = $("#overview-video");
+    const viewport = $("#scene-viewport");
+    const note = $("#overview-rollout-note");
+    const controls = $(".scene-view-buttons");
+    const status = $("#scene-status");
+    const example = state.examples.find((item) => item.id === 1);
+    if (!group || !player || !video || !viewport || !example) return;
+    const personas = new Map(example.personas.map((persona) => [persona.id, persona]));
+    const buttons = $$("[data-overview-view]", group);
+    const show = (view) => {
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.overviewView === view)));
+      const persona = personas.get(view);
+      const source = persona ? safeUrl(persona.video) : null;
+      if (view === "scene" || !source) {
+        if (!video.paused) video.pause();
+        video.removeAttribute("src");
+        player.hidden = true;
+        viewport.hidden = false;
+        if (controls) controls.hidden = false;
+        if (status) status.textContent = viewport.classList.contains("is-3d") ? "Drag to orbit · scroll / pinch to zoom" : "Static scene preview";
+        if (note) note.textContent = view === "scene"
+          ? "Task 1 before the November scene update. Choose a persona to watch the recorded rollout."
+          : "That persona recording is not available yet.";
+        return;
+      }
+      video.pause();
+      video.src = source;
+      const poster = safeUrl(persona.videoPoster);
+      if (poster) video.poster = poster; else video.removeAttribute("poster");
+      video.setAttribute("aria-label", "Task 1 persona " + view + " recorded rollout");
+      player.hidden = false;
+      viewport.hidden = true;
+      if (controls) controls.hidden = true;
+      if (status) status.textContent = "Recorded rollout · Task 1 · Persona " + view;
+      if (note) note.textContent = "Persona " + view + " — " + (persona.description || "");
+    };
+    group.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-overview-view]");
+      if (button) show(button.dataset.overviewView);
+    });
+    show("scene");
+  }
+
   async function start() {
     wireInteractions();
     try {
@@ -415,8 +608,11 @@
       [state.tasks, state.examples] = await Promise.all(responses.map((response) => response.json()));
       if (state.tasks.length !== 100 || state.tasks.reduce((sum, task) => sum + task.personaCount, 0) !== 217) throw new Error("Catalog does not match the release");
       renderTasks();
-      renderRolloutTabs();
-      selectExample(state.examples.find((example) => example.recording)?.id ?? 1);
+      state.astraGroups = state.examples.filter((example) => example.recording).map(astraGroup);
+      state.rolloutGroups = [...state.astraGroups];
+      renderRolloutGroups();
+      if (state.rolloutGroups.length) selectGroup(state.rolloutGroups[0].key);
+      wireOverviewPersona();
       return true;
     } catch {
       $("#task-count").textContent = "The interactive catalog is unavailable.";
@@ -426,8 +622,21 @@
     }
   }
 
-  window.prbReady = start();
+  async function loadGallery() {
+    const catalog = await start();
+    if (!catalog) return { catalog: false, gemini: false };
+    const gemini = await loadGemini4();
+    state.rolloutGroups = [...state.astraGroups, ...state.geminiGroups];
+    renderRolloutGroups();
+    const active = state.rolloutGroups.find((group) => group.key === state.activeGroup) || state.rolloutGroups[0];
+    if (active) selectGroup(active.key);
+    return { catalog: true, gemini };
+  }
+
+  const gallery = loadGallery();
+  window.prbReady = gallery.then((result) => result.catalog);
   window.prbLeaderboardReady = loadLeaderboard();
+  window.prbGemini4Ready = gallery.then((result) => result.gemini);
 })();
 
 // Progressive enhancement: content remains visible without observer support.
@@ -537,5 +746,59 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     viewer.setAttribute('field-of-view', '45deg');
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) viewer.jumpCameraToGoal?.();
     status.textContent = 'View reset · drag to orbit · scroll to zoom';
+  });
+})();
+
+// V2D robot videos: a tile per source clip swaps the single player's content.
+(() => {
+  const tiles = document.querySelector('#v2d-demos .v2d-tiles');
+  const player = document.querySelector('#v2d-player');
+  if (!tiles || !player) return;
+  const buttons = [...tiles.querySelectorAll('[data-v2d-demo]')];
+  const select = (button, focus = false) => {
+    const template = document.getElementById('v2d-demo-' + button.dataset.v2dDemo);
+    if (!template || button.getAttribute('aria-selected') === 'true') {
+      if (focus) button.focus();
+      return;
+    }
+    player.querySelectorAll('video').forEach((video) => video.pause());
+    // Import into this document so the media elements load their posters normally.
+    player.replaceChildren(document.importNode(template.content, true));
+    player.setAttribute('aria-labelledby', button.id);
+    buttons.forEach((other) => {
+      const active = other === button;
+      other.setAttribute('aria-selected', String(active));
+      other.tabIndex = active ? 0 : -1;
+    });
+    if (focus) button.focus();
+  };
+  tiles.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-v2d-demo]');
+    if (button) select(button);
+  });
+  // Pairs: one button starts both recordings from the beginning, or pauses both.
+  player.addEventListener('click', (event) => {
+    const control = event.target.closest('.v2d-play-both');
+    if (!control) return;
+    const videos = [...player.querySelectorAll('video')];
+    const playing = videos.some((video) => !video.paused && !video.ended);
+    if (playing) {
+      videos.forEach((video) => video.pause());
+      control.innerHTML = '<span aria-hidden="true">▶</span> Play both together';
+      return;
+    }
+    videos.forEach((video) => {
+      video.preload = 'auto';
+      video.currentTime = 0;
+      video.play()?.catch?.(() => {});
+    });
+    control.innerHTML = '<span aria-hidden="true">❚❚</span> Pause both';
+  });
+  tiles.addEventListener('keydown', (event) => {
+    const current = buttons.findIndex((button) => button.getAttribute('aria-selected') === 'true');
+    const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: buttons.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(buttons[(next + buttons.length) % buttons.length], true);
   });
 })();

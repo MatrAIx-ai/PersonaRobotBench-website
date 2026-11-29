@@ -1,55 +1,49 @@
 {
   "schema": "personarobotbench.website-leaderboard-results/1",
-  "updated": "2026-10-27",
+  "updated": "2026-11-26",
   "tasks": 100,
   "personaCases": 217,
   "metric": "Native persona-goal success, physical nonfixture evidence, valid and faithful execution, no timeout and no controller error. Scored policy errors fail.",
   "aggregation": "Mean observed trials within each observed persona, then mean observed personas within each task, then mean of all 100 tasks. This differs from pooled episode success.",
-  "missingData": "Infrastructure errors remain unscored. Three entirely unobserved Opus API personas are excluded from the conditional task means; all 100 tasks have some observed data.",
+  "missingData": "Infrastructure failures are excluded from scored coverage. All 217 persona cases have a score in each completed Opus cohort.",
   "source": {
     "paperRepository": "HHD000EXE/PersonaRobotBench-Papaer",
-    "paperCommit": "e2293166876ea2410f0d3a82fe5513e5df71feaf",
+    "paperCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
     "paperVisibility": "private",
-    "paperFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
-    "paperFigureSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
-    "sourceMethod": "Displayed point estimates follow the current CoRL paper figure imported from Overleaf. Five archived strict report files were SHA-256-verified and their success counts and task-balanced means independently recomputed as archived evidence. Those archive checks do not independently recompute the paper's revised Astra high or Gemini points; no matching current Gemini trial-count bundle is included.",
+    "paperText": "CVPR 2027/sections/evaluation.tex",
+    "paperTables": [
+      "CVPR 2027/sections/evaluation.tex#tab:stage2-results",
+      "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results"
+    ],
+    "archivedFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
+    "archivedFigureSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
+    "sourceMethod": "Stage 1 and the pooled Astra High point follow the cited paper tables. The Opus API, Opus CLI, Gemini and Fable strict rates were recomputed from the November 26 release's per-persona counts. DeepSeek and the Astra pilot retain their archived strict evidence.",
     "overleafImportCommit": "900d67282cb2833ce9185b69b9f213c2cb6589a8"
   },
   "notes": [
-    "The current paper author-reported Astra high point is33.2%. Its archived strict trial records below yield30.1667% task-balanced success; this archival row does not validate or recompute the revised point.",
+    "Displayed Stage 2 points follow the CVPR 2027 table at paper commit 7bbb55c (2026-11-17): Astra 30.23%, Gemini Argon 32.49%, Opus CLI 31.20%, Fable 32.89% and DeepSeek 14.85%.",
+    "The archived Astra high strict trial records below yield 30.1667% task-balanced success; the table point of 30.23% is a later author-reported revision, and this archival row does not validate or recompute it.",
     "Per-persona counts permit independent reproduction of the archived means. Pooled successes / scored is a different weighting and does not define the displayed task-balanced metric.",
-    "No illustrative interval is exposed as a confidence interval. Fable has no reported result and is not assigned a score.",
-    "The current CoRL Gemini point is 30.4%; its source is the Overleaf-imported figure. The older arXiv aggregate of 26.2% and 2,168/2,170 coverage is retained only as a historical paper reference, not as current-point trial evidence."
+    "Fable 5.2 uses three seeds per persona. Its 651 trial outcomes are summarized by persona below.",
+    "The earlier CoRL figure points (Astra high 33.2%, Gemini 30.4%) and the older arXiv aggregate of 26.2% are retained only as historical paper references, not as current-point trial evidence.",
+    "Stage 1 rows display the hard-tier within-task persona recall gap, not agreement; the table's hard-tier agreement is 47.05–47.80% against a 47.25% uniform reference."
   ],
   "configurations": [
     {
       "id": "opus-api-high",
       "policy": "Opus 5.5 (API; high)",
       "status": "verified_strict",
-      "taskBalancedSuccessPercent": 31.890277777777776,
-      "taskBalancedRateExact": "22961/72000",
-      "strictSuccesses": 682,
-      "scored": 2050,
+      "taskBalancedSuccessPercent": 31.725,
+      "taskBalancedRateExact": "1269/4000",
+      "strictSuccesses": 686,
+      "scored": 2170,
       "planned": 2170,
-      "observedPersonas": 214,
-      "unobservedPersonas": [
-        [
-          41,
-          "B"
-        ],
-        [
-          63,
-          "B"
-        ],
-        [
-          94,
-          "B"
-        ]
-      ],
-      "sourceSha256": "d3e76274c60cab5b2f16fa44c13ccd2f332a5e2ef8e02c9efe0ed65a30f1eee5",
+      "observedPersonas": 217,
+      "unobservedPersonas": [],
+      "sourceSha256": "67da45a61a66f29af0b13dbe56b477967c4f73d4398cdf0dac73889ab36743b1",
       "statuses": {
-        "completed": 2045,
-        "infra_error": 120,
+        "completed": 2165,
+        "infra_error": 0,
         "policy_error": 5
       },
       "personaCounts": [
@@ -106,7 +100,7 @@
           "task": 4,
           "persona": "B",
           "strictSuccesses": 2,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -134,7 +128,7 @@
           "task": 6,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -175,8 +169,8 @@
         {
           "task": 9,
           "persona": "B",
-          "strictSuccesses": 3,
-          "scored": 9,
+          "strictSuccesses": 4,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -288,7 +282,7 @@
           "task": 16,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -308,8 +302,8 @@
         {
           "task": 17,
           "persona": "B",
-          "strictSuccesses": 9,
-          "scored": 9,
+          "strictSuccesses": 10,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -365,14 +359,14 @@
           "task": 21,
           "persona": "A",
           "strictSuccesses": 6,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 21,
           "persona": "B",
           "strictSuccesses": 1,
-          "scored": 6,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -617,7 +611,7 @@
           "task": 35,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -659,7 +653,7 @@
           "task": 38,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 7,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -693,22 +687,22 @@
         {
           "task": 40,
           "persona": "B",
-          "strictSuccesses": 7,
-          "scored": 9,
+          "strictSuccesses": 8,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 41,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 1,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 41,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 0,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -722,7 +716,7 @@
           "task": 42,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -750,7 +744,7 @@
           "task": 44,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -792,7 +786,7 @@
           "task": 47,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -827,7 +821,7 @@
           "task": 49,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 1,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -946,14 +940,14 @@
           "task": 58,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 58,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -974,14 +968,14 @@
           "task": 60,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 60,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 6,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1009,49 +1003,49 @@
           "task": 62,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 63,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 63,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 0,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 64,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 64,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 65,
           "persona": "A",
           "strictSuccesses": 3,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 65,
           "persona": "B",
           "strictSuccesses": 1,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1121,42 +1115,42 @@
           "task": 70,
           "persona": "B",
           "strictSuccesses": 9,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 71,
           "persona": "A",
           "strictSuccesses": 1,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 71,
           "persona": "B",
           "strictSuccesses": 1,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 72,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 4,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 72,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 73,
           "persona": "A",
           "strictSuccesses": 2,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1184,14 +1178,14 @@
           "task": 75,
           "persona": "A",
           "strictSuccesses": 1,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 75,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 7,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1226,7 +1220,7 @@
           "task": 78,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1240,14 +1234,14 @@
           "task": 79,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 7,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 79,
           "persona": "B",
-          "strictSuccesses": 0,
-          "scored": 9,
+          "strictSuccesses": 1,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1268,14 +1262,14 @@
           "task": 81,
           "persona": "A",
           "strictSuccesses": 4,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 81,
           "persona": "B",
           "strictSuccesses": 1,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1422,7 +1416,7 @@
           "task": 92,
           "persona": "A",
           "strictSuccesses": 1,
-          "scored": 5,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1436,7 +1430,7 @@
           "task": 92,
           "persona": "C",
           "strictSuccesses": 0,
-          "scored": 6,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1471,7 +1465,7 @@
           "task": 94,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 0,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1520,7 +1514,7 @@
           "task": 97,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1548,7 +1542,7 @@
           "task": 99,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1572,24 +1566,27 @@
           "scored": 10,
           "planned": 10
         }
-      ]
+      ],
+      "ruleBPercent": 30.38,
+      "countsSource": "results/claude-opus-5.5-high-api/personas.csv",
+      "countsRevision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74"
     },
     {
       "id": "opus-cli-high",
       "policy": "Opus 5.5 (CLI; high)",
       "status": "verified_strict",
-      "taskBalancedSuccessPercent": 31.244444444444447,
-      "taskBalancedRateExact": "703/2250",
-      "strictSuccesses": 668,
-      "scored": 2138,
+      "taskBalancedSuccessPercent": 31.2,
+      "taskBalancedRateExact": "39/125",
+      "strictSuccesses": 670,
+      "scored": 2170,
       "planned": 2170,
       "observedPersonas": 217,
       "unobservedPersonas": [],
-      "sourceSha256": "a33f61c4c65b69b3b9559569f771c379053025dabdd11313c1bd746a49b217ec",
+      "sourceSha256": "f5f449b7512cc130ba06b75f8b53e7e4edab35c2390afd1e890d7582d1fc3ab9",
       "statuses": {
-        "completed": 2129,
-        "infra_error": 32,
-        "policy_error": 9
+        "completed": 2160,
+        "infra_error": 0,
+        "policy_error": 10
       },
       "personaCounts": [
         {
@@ -1659,7 +1656,7 @@
           "task": 5,
           "persona": "B",
           "strictSuccesses": 3,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -1904,7 +1901,7 @@
           "task": 21,
           "persona": "A",
           "strictSuccesses": 6,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2023,7 +2020,7 @@
           "task": 28,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2037,7 +2034,7 @@
           "task": 28,
           "persona": "C",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2240,14 +2237,14 @@
           "task": 41,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 8,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 41,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2331,7 +2328,7 @@
           "task": 47,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 7,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2366,7 +2363,7 @@
           "task": 49,
           "persona": "B",
           "strictSuccesses": 1,
-          "scored": 6,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2548,7 +2545,7 @@
           "task": 62,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2562,7 +2559,7 @@
           "task": 63,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 4,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2582,8 +2579,8 @@
         {
           "task": 65,
           "persona": "A",
-          "strictSuccesses": 2,
-          "scored": 9,
+          "strictSuccesses": 3,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2667,14 +2664,14 @@
           "task": 71,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
           "task": 71,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2688,7 +2685,7 @@
           "task": 72,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2779,7 +2776,7 @@
           "task": 79,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2806,8 +2803,8 @@
         {
           "task": 81,
           "persona": "A",
-          "strictSuccesses": 3,
-          "scored": 9,
+          "strictSuccesses": 4,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2821,7 +2818,7 @@
           "task": 82,
           "persona": "A",
           "strictSuccesses": 6,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -2961,7 +2958,7 @@
           "task": 92,
           "persona": "A",
           "strictSuccesses": 0,
-          "scored": 9,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -3010,7 +3007,7 @@
           "task": 94,
           "persona": "B",
           "strictSuccesses": 0,
-          "scored": 7,
+          "scored": 10,
           "planned": 10
         },
         {
@@ -3111,7 +3108,10 @@
           "scored": 10,
           "planned": 10
         }
-      ]
+      ],
+      "ruleBPercent": 30.3,
+      "countsSource": "results/claude-opus-5.5-high-claude-code/personas.csv",
+      "countsRevision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74"
     },
     {
       "id": "astra-high",
@@ -4649,8 +4649,17 @@
           "planned": 3
         }
       ],
-      "currentPaperAuthorReportedPercent": 33.2,
-      "currentPaperRecomputedFromTheseRecords": false
+      "currentPaperAuthorReportedPercent": 30.23,
+      "currentPaperRecomputedFromTheseRecords": false,
+      "continuation": {
+        "seeds": "103–109",
+        "scored": 1519,
+        "planned": 1519,
+        "ruleAPercent": 30.26,
+        "ruleBPercent": 29.55,
+        "source": "results/astra-high-cpu-seeds103-109-20261113/README.md",
+        "sourceRevision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74"
+      }
     },
     {
       "id": "astra-medium",
@@ -7729,24 +7738,1554 @@
     },
     {
       "id": "gemini4",
-      "policy": "Gemini 4",
-      "status": "paper_snapshot",
-      "taskBalancedSuccessPercent": 30.4,
-      "taskBalancedRateExact": null,
-      "strictSuccesses": null,
-      "scored": null,
+      "policy": "Gemini 4 (Argon; medium)",
+      "status": "verified_strict",
+      "displayPercent": 32.5,
+      "paperPercent": 32.49,
+      "personaCounts": [
+        {
+          "task": 1,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 1,
+          "persona": "B",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 2,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 2,
+          "persona": "B",
+          "strictSuccesses": 7,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 3,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 3,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 4,
+          "persona": "A",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 4,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 5,
+          "persona": "A",
+          "strictSuccesses": 6,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 5,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 6,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 6,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 7,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 7,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 8,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 8,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 9,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 9,
+          "persona": "B",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 10,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 10,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 11,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 11,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 12,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 12,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 13,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 13,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 13,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 14,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 14,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 14,
+          "persona": "C",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 14,
+          "persona": "D",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 15,
+          "persona": "A",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 15,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 16,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 16,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 17,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 17,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 18,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 18,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 19,
+          "persona": "A",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 19,
+          "persona": "B",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 19,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 20,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 20,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 21,
+          "persona": "A",
+          "strictSuccesses": 7,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 21,
+          "persona": "B",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 22,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 22,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 23,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 23,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 23,
+          "persona": "C",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 24,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 24,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 24,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 25,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 25,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 26,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 26,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 27,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 27,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 27,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 28,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 28,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 28,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 29,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 29,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 29,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 30,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 30,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 31,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 31,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 31,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 32,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 32,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 32,
+          "persona": "C",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 33,
+          "persona": "A",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 33,
+          "persona": "B",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 34,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 34,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 35,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 35,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 35,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 36,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 36,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 37,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 37,
+          "persona": "B",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 38,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 38,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 39,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 39,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 40,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 40,
+          "persona": "B",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 41,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 41,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 42,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 42,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 43,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 43,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 44,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 44,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 45,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 45,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 45,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 46,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 46,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 47,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 47,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 48,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 48,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 49,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 49,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 50,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 50,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 51,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 51,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 52,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 52,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 53,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 53,
+          "persona": "B",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 54,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 54,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 55,
+          "persona": "A",
+          "strictSuccesses": 6,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 55,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 56,
+          "persona": "A",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 56,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 57,
+          "persona": "A",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 57,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 58,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 58,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 59,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 59,
+          "persona": "B",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 60,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 60,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 61,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 61,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 62,
+          "persona": "A",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 62,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 63,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 63,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 64,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 64,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 65,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 65,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 66,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 66,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 67,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 67,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 68,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 68,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 69,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 69,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 70,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 70,
+          "persona": "B",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 71,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 71,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 72,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 72,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 73,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 73,
+          "persona": "B",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 74,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 74,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 75,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 75,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 76,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 76,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 77,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 77,
+          "persona": "B",
+          "strictSuccesses": 6,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 78,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 78,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 79,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 79,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 80,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 80,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 81,
+          "persona": "A",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 81,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 82,
+          "persona": "A",
+          "strictSuccesses": 5,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 82,
+          "persona": "B",
+          "strictSuccesses": 4,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 83,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 83,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 84,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 84,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 85,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 85,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 86,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 86,
+          "persona": "B",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 87,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 87,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 88,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 88,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 89,
+          "persona": "A",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 89,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 90,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 90,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 91,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 91,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 92,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 92,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 92,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 93,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 93,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 93,
+          "persona": "C",
+          "strictSuccesses": 3,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 94,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 94,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 95,
+          "persona": "A",
+          "strictSuccesses": 6,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 95,
+          "persona": "B",
+          "strictSuccesses": 6,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 96,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 96,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 96,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 97,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 97,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 98,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 98,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 99,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 99,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 100,
+          "persona": "A",
+          "strictSuccesses": 9,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 100,
+          "persona": "B",
+          "strictSuccesses": 10,
+          "scored": 10,
+          "planned": 10
+        },
+        {
+          "task": 100,
+          "persona": "C",
+          "strictSuccesses": 8,
+          "scored": 10,
+          "planned": 10
+        }
+      ],
       "planned": 2170,
-      "personaCounts": [],
-      "observedPersonas": null,
+      "observedPersonas": 217,
       "trialsPerPersona": 10,
       "reasoningEffort": "medium",
-      "sourceSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
-      "sourceCommit": "e2293166876ea2410f0d3a82fe5513e5df71feaf",
-      "sourceFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
-      "currentTrialCountsVerified": false,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/evaluation.tex#tab:stage2-results",
+      "ruleBPercent": 31.19,
+      "personaGapPercent": [
+        20.9,
+        19.7
+      ],
+      "currentTrialCountsVerified": true,
       "ci95Percent": null,
-      "note": "The current CoRL figure reports 30.4%. Its underlying current trial counts and numerical confidence interval are not available in this website archive; no counts are inferred from the plotted percentage.",
+      "note": "The released per-persona counts reproduce the strict rate shown in the paper.",
       "historicalPaperResult": {
+        "status": "historical_paper_reference",
+        "taskBalancedSuccessPercent": 30.4,
+        "sourceCommit": "e2293166876ea2410f0d3a82fe5513e5df71feaf",
+        "sourceFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
+        "sourceSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
+        "note": "The earlier CoRL figure reported 30.4% for the Carbon cascade. It is retained as a historical reference and is not the current Stage 2 point."
+      },
+      "olderArxivAggregate": {
         "status": "historical_paper_aggregate",
         "taskBalancedSuccessPercent": 26.2,
         "scored": 2168,
@@ -7758,8 +9297,1676 @@
         "sourceCommit": "e2293166876ea2410f0d3a82fe5513e5df71feaf",
         "sourceText": "MatrAIx arxiv/main.tex",
         "sourceTextSha256": "21cf6d3028dfb6f30c4c23f111642cf5b8549c7afe0371f13da92268fe52e2a7",
-        "note": "This older arXiv aggregate is a separate paper statistic. Its coverage and interval do not establish or reproduce the current CoRL figure point of 30.4%."
-      }
+        "note": "This older arXiv aggregate is a separate paper statistic; its coverage and interval do not establish the current Stage 2 table point."
+      },
+      "taskBalancedSuccessPercent": 32.49166666666667,
+      "taskBalancedRateExact": "3899/12000",
+      "strictSuccesses": 700,
+      "scored": 2170,
+      "unobservedPersonas": [],
+      "sourceSha256": "06d3a00b382ec995b7df0ddad6a5d59b99074cadba291967ebbc1d83e1b53e99",
+      "statuses": {
+        "completed": 2062,
+        "infra_error": 0,
+        "policy_error": 108
+      },
+      "countsSource": "results/gemini-4-medium/persona-counts.csv",
+      "countsRevision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74"
+    },
+    {
+      "id": "fable-high",
+      "policy": "Fable 5.2 (medium)",
+      "status": "verified_strict",
+      "displayPercent": 32.9,
+      "paperPercent": 32.89,
+      "personaCounts": [
+        {
+          "task": 1,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 1,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 2,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 2,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 3,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 3,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 4,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 4,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 5,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 5,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 6,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 6,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 7,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 7,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 8,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 8,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 9,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 9,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 10,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 10,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 11,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 11,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 12,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 12,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 13,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 13,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 13,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 14,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 14,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 14,
+          "persona": "C",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 14,
+          "persona": "D",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 15,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 15,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 16,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 16,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 17,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 17,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 18,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 18,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 19,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 19,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 19,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 20,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 20,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 21,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 21,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 22,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 22,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 23,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 23,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 23,
+          "persona": "C",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 24,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 24,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 24,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 25,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 25,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 26,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 26,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 27,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 27,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 27,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 28,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 28,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 28,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 29,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 29,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 29,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 30,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 30,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 31,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 31,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 31,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 32,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 32,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 32,
+          "persona": "C",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 33,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 33,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 34,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 34,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 35,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 35,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 35,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 36,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 36,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 37,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 37,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 38,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 38,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 39,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 39,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 40,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 40,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 41,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 41,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 42,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 42,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 43,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 43,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 44,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 44,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 45,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 45,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 45,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 46,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 46,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 47,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 47,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 48,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 48,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 49,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 49,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 50,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 50,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 51,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 51,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 52,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 52,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 53,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 53,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 54,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 54,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 55,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 55,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 56,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 56,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 57,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 57,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 58,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 58,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 59,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 59,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 60,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 60,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 61,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 61,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 62,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 62,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 63,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 63,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 64,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 64,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 65,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 65,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 66,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 66,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 67,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 67,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 68,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 68,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 69,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 69,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 70,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 70,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 71,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 71,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 72,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 72,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 73,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 73,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 74,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 74,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 75,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 75,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 76,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 76,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 77,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 77,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 78,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 78,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 79,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 79,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 80,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 80,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 81,
+          "persona": "A",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 81,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 82,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 82,
+          "persona": "B",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 83,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 83,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 84,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 84,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 85,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 85,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 86,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 86,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 87,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 87,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 88,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 88,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 89,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 89,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 90,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 90,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 91,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 91,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 92,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 92,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 92,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 93,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 93,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 93,
+          "persona": "C",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 94,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 94,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 95,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 95,
+          "persona": "B",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 96,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 96,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 96,
+          "persona": "C",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 97,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 97,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 98,
+          "persona": "A",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 98,
+          "persona": "B",
+          "strictSuccesses": 2,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 99,
+          "persona": "A",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 99,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 100,
+          "persona": "A",
+          "strictSuccesses": 1,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 100,
+          "persona": "B",
+          "strictSuccesses": 0,
+          "scored": 3,
+          "planned": 3
+        },
+        {
+          "task": 100,
+          "persona": "C",
+          "strictSuccesses": 3,
+          "scored": 3,
+          "planned": 3
+        }
+      ],
+      "planned": 651,
+      "observedPersonas": 217,
+      "trialsPerPersona": 3,
+      "reasoningEffort": "medium",
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/evaluation.tex#tab:stage2-results",
+      "ruleBPercent": 31.22,
+      "personaGapPercent": [
+        19.3,
+        22.0
+      ],
+      "currentTrialCountsVerified": true,
+      "ci95Percent": null,
+      "note": "The released per-persona counts reproduce the strict rate shown in the paper.",
+      "taskBalancedSuccessPercent": 32.888888888888886,
+      "taskBalancedRateExact": "74/225",
+      "strictSuccesses": 212,
+      "scored": 651,
+      "unobservedPersonas": [],
+      "sourceSha256": "cc09c66617b0ddcc677d37d24787308a302704b3618228179952266eaf86627a",
+      "statuses": {
+        "completed": 650,
+        "infra_error": 0,
+        "policy_error": 1
+      },
+      "countsSource": "results/fable-5.2-medium/persona-counts.csv",
+      "countsRevision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74"
+    },
+    {
+      "id": "astra-stage1",
+      "policy": "Astra (Stage 1)",
+      "status": "paper_table",
+      "displayPercent": 77.22,
+      "paperPercent": 77.22,
+      "metricKind": "hard_tier_persona_recall_gap_pp",
+      "personaCounts": [],
+      "planned": 200000,
+      "observedPersonas": 217,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results",
+      "stage1": {
+        "easyAccuracyPercent": 100.0,
+        "hardMissingPercent": 47.6,
+        "hardConflictPercent": 47.07,
+        "overallAccuracyPercent": 73.67
+      },
+      "note": "Astra combines 897 verified historical-import batches with 1,103 new Codex CLI/low batches and retains both configuration segments."
+    },
+    {
+      "id": "fable-stage1",
+      "policy": "Fable 5.2 (Stage 1)",
+      "status": "paper_table",
+      "displayPercent": 76.81,
+      "paperPercent": 76.81,
+      "metricKind": "hard_tier_persona_recall_gap_pp",
+      "personaCounts": [],
+      "planned": 200000,
+      "observedPersonas": 217,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results",
+      "stage1": {
+        "easyAccuracyPercent": 99.99,
+        "hardMissingPercent": 47.4,
+        "hardConflictPercent": 47.11,
+        "overallAccuracyPercent": 73.62
+      },
+      "note": "Fable matches the easy tier but keeps a large default-driven gap on unidentifiable HRI."
+    },
+    {
+      "id": "opus-stage1",
+      "policy": "Opus 5.5 (Stage 1)",
+      "status": "paper_table",
+      "displayPercent": 73.05,
+      "paperPercent": 73.05,
+      "metricKind": "hard_tier_persona_recall_gap_pp",
+      "personaCounts": [],
+      "planned": 200000,
+      "observedPersonas": 217,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results",
+      "stage1": {
+        "easyAccuracyPercent": 98.32,
+        "hardMissingPercent": 47.21,
+        "hardConflictPercent": 47.05,
+        "overallAccuracyPercent": 72.73
+      },
+      "note": "Opus records the lowest easy-tier contextual accuracy of the five families and a large hard-tier gap."
+    },
+    {
+      "id": "deepseek-stage1",
+      "policy": "DeepSeek V4.1 Flash (Stage 1)",
+      "status": "paper_table",
+      "displayPercent": 62.51,
+      "paperPercent": 62.51,
+      "metricKind": "hard_tier_persona_recall_gap_pp",
+      "personaCounts": [],
+      "planned": 200000,
+      "observedPersonas": 217,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results",
+      "stage1": {
+        "easyAccuracyPercent": 98.9,
+        "hardMissingPercent": 47.8,
+        "hardConflictPercent": 47.23,
+        "overallAccuracyPercent": 73.21
+      },
+      "note": "DeepSeek preserves the smallest gap of the five cohorts while matching the others on overall agreement."
+    },
+    {
+      "id": "gemini-stage1",
+      "policy": "Gemini 4 (Stage 1)",
+      "status": "paper_table",
+      "displayPercent": 60.16,
+      "paperPercent": 60.16,
+      "metricKind": "hard_tier_persona_recall_gap_pp",
+      "personaCounts": [],
+      "planned": 200000,
+      "observedPersonas": 217,
+      "sourceCommit": "7bbb55c4795e61ad8615bd2e16dcbc8a128afabd",
+      "sourceTable": "CVPR 2027/sections/stage1_results_table.tex#tab:stage1-results",
+      "stage1": {
+        "easyAccuracyPercent": 99.99,
+        "hardMissingPercent": 47.5,
+        "hardConflictPercent": 47.07,
+        "overallAccuracyPercent": 73.64
+      },
+      "note": "Gemini Carbon/CLI records the smallest hard-tier recall gap with near-perfect easy-tier filtering."
     }
   ]
 }
